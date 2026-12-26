@@ -1,75 +1,68 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Queue;
-import java.util.StringTokenizer;
+import java.util.*;
+import java.io.*;
+import java.math.*;
 
 public class Main {
-
-	public static void main(String[] args) throws IOException {
+		
+	public static void main(String[] args) throws Exception {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 		StringTokenizer st=new StringTokenizer(br.readLine());
 		
-		int n=Integer.parseInt(st.nextToken()); // 가수의 수 
-		int m=Integer.parseInt(st.nextToken()); // 보조 pd의 수 
+		int n=Integer.parseInt(st.nextToken()); // 가수 
+		int m=Integer.parseInt(st.nextToken()); // 보조pd의 수
 		
-		List<Integer>[] graph=new ArrayList[n+1]; // 0은 사용x
-		for(int i=1;i<n+1;i++) graph[i]=new ArrayList<>();
-		int[] indegree=new int[n+1];
+		int[] indegree= new int[n+1]; // 0은 x
+		List<Integer>[] list = new ArrayList[n+1];
+		for(int i=1;i<n+1;i++) list[i]=new ArrayList<>();
 		
 		while(m-->0) {
 			st=new StringTokenizer(br.readLine());
-			int singerCounts=Integer.parseInt(st.nextToken());
-			int num1=Integer.parseInt(st.nextToken());
+			int cnt=Integer.parseInt(st.nextToken());
+			int u=Integer.parseInt(st.nextToken());
 			
-			while(--singerCounts>0) {
-				int num2=Integer.parseInt(st.nextToken());
-				graph[num1].add(num2);
-				indegree[num2]++;
-				num1=num2;
+			while(--cnt>0) {
+				int v=Integer.parseInt(st.nextToken());
+				list[u].add(v);
+				indegree[v]++;
+				u=v;
 			}
 		}
 		
-		Queue<Integer> queue=new LinkedList<>();
+		Queue<Integer> queue= new LinkedList<>();
 		for(int i=1;i<n+1;i++) {
-			if(indegree[i]==0) {
-				queue.offer(i);
-			}
+			if(indegree[i]==0) queue.offer(i);
 		}
 		
-		List<Integer> seq=new ArrayList<>();
+		List<Integer> answer= new ArrayList<>();
 		
 		while(!queue.isEmpty()) {
-			int cur=queue.poll();
-			seq.add(cur);
+			int now = queue.poll();
+			answer.add(now);
 			
-			for(int e:graph[cur]) {
-				indegree[e]--;
-				if(indegree[e]==0) queue.offer(e);
+			for(int e:list[now]) {
+				if(--indegree[e]==0) {
+					queue.offer(e);
+				}
 			}
 		}
 		
-		if(seq.size()!=n) {
+		if(answer.size()!=n) {
 			System.out.println(0);
 			return;
 		}
 		
-		for(int e:seq) {
+		for(int e:answer) {
 			System.out.println(e);
 		}
 	}
-
-}	
+}
 
 /*
- * 위상정렬: 한 작업과 다른 작업 사이의 선후 관계가 있고 이런 작업이 여러 개 있을 때 어떻게 하면 전체 순서를 결정지을 수 있을까!에 대한 것
- * 1. 각 노드별로 indegree 저장, 그래프 저장 
- * 2. indegree가 0인 노드를 큐에 넣는다
- * 3. 큐에서 노드를 빼고 해당 노드에 연결된 다른 노드의 indegree 값을 1 감소
- *    - 이때 indegree가 0이 되는 노드를 큐에 넣는다.
- * 4. 반복뜨 
- * 
+
+1.진입차수가 0인 노드를 큐에 넣는다
+2.큐에서 빼고 answer에 추가. 
+3.연결된 노드 진입차수 --, 0일 경우 큐에 추가 
+
+
  */
+
