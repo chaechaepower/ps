@@ -1,12 +1,6 @@
-
-
--- CAR_ID GROUP BY로 묶은 뒤 한번이라도 22-10-16에 대여하는지 확인 
--- 
-
-SELECT
-    CAR_ID,
-    CASE
-        WHEN 
+SELECT CAR_ID,
+    CASE 
+        WHEN
             CAR_ID IN (
                 SELECT CAR_ID
                 FROM CAR_RENTAL_COMPANY_RENTAL_HISTORY
@@ -18,3 +12,7 @@ SELECT
 FROM CAR_RENTAL_COMPANY_RENTAL_HISTORY
 GROUP BY CAR_ID
 ORDER BY CAR_ID DESC;
+
+
+
+-- 대여 기록 중 하나라도 10/16이 끼어있으면 대여중 --
