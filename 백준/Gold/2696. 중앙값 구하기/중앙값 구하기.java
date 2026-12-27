@@ -13,17 +13,32 @@ public class Main {
 			
 			StringTokenizer st=new StringTokenizer(br.readLine());
 			
-			List<Integer> progress = new ArrayList<>();
+			PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+			PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 			List<Integer> result = new ArrayList<>();
-
+			
 			//10넘어갈때마다, 홀수일때마다 
 			for(int i=1;i<=m;i++) {
 				int now = Integer.parseInt(st.nextToken());
-				progress.add(now);
+				
+				// 1. heap 간 균형
+				if(maxHeap.size()==minHeap.size()) {
+					maxHeap.offer(now);
+				}else {
+					minHeap.offer(now);
+				}
+				
+				// 2. max, min 비교
+				if(!minHeap.isEmpty() && maxHeap.peek() > minHeap.peek()) {
+					int max=maxHeap.poll();
+					int min=minHeap.poll();
+					
+					maxHeap.offer(min);
+					minHeap.offer(max);
+				}
 				
 				if(i%2!=0) {
-					Collections.sort(progress);
-					result.add(progress.get(progress.size()/2));
+					result.add(maxHeap.peek());
 				}
 				
 				if(i%10==0) {
@@ -32,12 +47,14 @@ public class Main {
 			}
 			
 			System.out.println(result.size());
+			
 			for(int i=0;i<result.size();i++) {
 				System.out.print(result.get(i)+" ");
 				if((i+1)%10==0) {
 					System.out.println();
 				}
 			}
+			
 			System.out.println();
 		}
 	}
@@ -45,10 +62,8 @@ public class Main {
 
 /*
 
-1 3 5 7 9
-
-1~10000
-
+작은 수들을 최대힙에 저장
+큰 수를 최소힙에 저장 
 
 
 
