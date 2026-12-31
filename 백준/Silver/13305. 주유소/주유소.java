@@ -23,14 +23,14 @@ public class Main {
 			oil[i]=Integer.parseInt(st.nextToken());
 		}
 		
-		int result=0;
+		long result=0;
 		int idx=0;
 		
 		while(idx<n-1) {
 			int limit=idx+1;
 			while(limit<n-1 && oil[idx]<=oil[limit]) limit++;			
 			
-			int totalDistance=0;
+			long totalDistance=0;
 			for(int i=idx;i<limit;i++) {
 				totalDistance+=distance[i];
 			}
