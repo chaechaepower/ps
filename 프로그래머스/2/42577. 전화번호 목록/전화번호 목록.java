@@ -5,15 +5,21 @@ import java.io.*;
 
 class Solution {
 	public boolean solution(String[] phone_book) {
-		Arrays.sort(phone_book);
+		Set<String> set = new HashSet<>();
         
-        for(int i=0;i<phone_book.length-1;i++){
-            if(phone_book[i+1].startsWith(phone_book[i])){
-                return false;
+        for(String str:phone_book){
+            set.add(str);
+        }
+        
+        for(String str: phone_book){
+            for(int i=1;i<str.length();i++){
+                if(set.contains(str.substring(0,i))){
+                    return false;
+                }
             }
         }
         
-		return true;
+        return true;
 	}
 }
 
