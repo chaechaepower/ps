@@ -1,19 +1,25 @@
-import java.util.Arrays;
+import java.util.*;
+import java.math.*;
+import java.io.*;
+
 
 class Solution {
 	public boolean solution(String[] phone_book) {
 		Arrays.sort(phone_book);
-		int len = phone_book.length;
-
-		for (int i = 1; i < len; i++) {
-			String prev = phone_book[i-1];
-			String now = phone_book[i];
-
-			if (now.startsWith(prev)) {
-				return false;
-			}
-		}
-
+        
+        for(int i=0;i<phone_book.length-1;i++){
+            if(phone_book[i+1].startsWith(phone_book[i])){
+                return false;
+            }
+        }
+        
 		return true;
 	}
 }
+
+
+/*
+길이 오름차순
+작은거부터 큰거 하나씩 확인
+startsWith
+*/
